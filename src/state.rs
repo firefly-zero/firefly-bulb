@@ -9,6 +9,7 @@ pub struct State {
     pub script: bulb_parser::State,
     pub held_for: u32,
     pub dpad: ff::DPad4,
+    pub btns: ff::Buttons,
     pub font: ff::FontBuf,
     pub atlas: ff::ImageBuf,
     pub dirty: bool,
@@ -52,6 +53,7 @@ pub fn load_state() {
         dirty: true,
         held_for: 0,
         dpad: ff::DPad4::None,
+        btns: ff::Buttons::default(),
         msg: None,
     };
     state.script.seed = ff::get_random();

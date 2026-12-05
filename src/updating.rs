@@ -7,11 +7,23 @@ const TILES_X: u8 = 30;
 const TILES_Y: u8 = 20;
 
 pub fn update_state(state: &mut State) {
+    handle_buttons(state);
     handle_pad(state);
 }
 
+fn handle_buttons(state: &mut State) {
+    let btns = ff::read_buttons(ff::Peer::COMBINED);
+    let pressed = btns.just_pressed(&state.btns);
+    state.btns = btns;
+    if state.msg.is_some() && pressed.any() {
+        state.msg = None;
+        advance_actions(state);
+    }
+}
+
 fn handle_pad(state: &mut State) {
-    let dpad = read_dpad();
+    let pad = ff::read_pad(ff::Peer::COMBINED).unwrap_or_default();
+    let dpad = pad.as_dpad4();
     if dpad.any() {
         state.held_for += 1;
     } else {
@@ -25,13 +37,8 @@ fn handle_pad(state: &mut State) {
     state.dpad = dpad;
 
     if state.msg.is_some() {
-        if pressed.any() {
-            state.msg = None;
-            advance_actions(state);
-        }
         return;
     }
-
     if state.script.end {
         return;
     }
@@ -42,27 +49,6 @@ fn handle_pad(state: &mut State) {
         ff::DPad4::Up => move_avatar_to(state, 0, -1),
         ff::DPad4::Down => move_avatar_to(state, 0, 1),
         ff::DPad4::None => {}
-    }
-}
-
-fn read_dpad() -> ff::DPad4 {
-    let buttons = ff::read_buttons(ff::Peer::COMBINED);
-    if buttons.s {
-        return ff::DPad4::Down;
-    }
-    if buttons.e {
-        return ff::DPad4::Right;
-    }
-    if buttons.w {
-        return ff::DPad4::Left;
-    }
-    if buttons.n {
-        return ff::DPad4::Up;
-    }
-
-    match ff::read_pad(ff::Peer::COMBINED) {
-        Some(pad) => pad.as_dpad4(),
-        None => ff::DPad4::None,
     }
 }
 

@@ -3,6 +3,12 @@
 version = 4
 
 [[package]]
+name = "allocator-api2"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c880a97d28a3681c0267bd29cff89621202715b065127cd445fa0f0fe0aa2880"
+
+[[package]]
 name = "bulb-parser"
 version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -10,7 +16,7 @@ checksum = "01d95401897afe7fc5a5b4430d17bda60f0ebac97c95b0b4825131a9fa7d3bae"
 
 [[package]]
 name = "firefly-bulb"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "bulb-parser",
  "firefly-rust",
@@ -18,9 +24,9 @@ dependencies = [
 
 [[package]]
 name = "firefly-rust"
-version = "0.14.0"
+version = "0.17.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "56338bf159fd7795f99bcb52191a753684c47761552eb11eaa69ec578507b6e3"
+checksum = "dcd2eba795bf686dc79d0a8a58a047f2f1de8a70832ad1767288345275264bc3"
 dependencies = [
  "talc",
 ]
@@ -42,9 +48,10 @@ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
 
 [[package]]
 name = "talc"
-version = "4.4.3"
+version = "5.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a3ae828aa394de34c7de08f522d1b86bd1c182c668d27da69caadda00590f26d"
+checksum = "9bdc62107e1a4c0a67e090afe41d515f95e3a4d0c6b14c9fdab8732613001497"
 dependencies = [
+ "allocator-api2",
  "lock_api",
 ]

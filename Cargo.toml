@@ -1,11 +1,11 @@
 [package]
 name = "firefly-bulb"
-version = "0.3.0"
+version = "0.4.0"
 edition = "2024"
-rust-version = "1.95.0"
+rust-version = "1.100.0"
 
 [dependencies]
-firefly-rust = { version = "0.14.0", features = ["talc"] }
+firefly-rust = { version = "0.17.0", features = ["talc"] }
 bulb-parser = "0.3.0"
 
 # https://github.com/johnthagen/min-sized-rust
